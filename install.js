@@ -1,19 +1,24 @@
-module.exports = {
-  run: [
+module.exports = async (kernel, info) => {
+  let run = [
     {
-      method: "script.download",
+      method: "shell.run",
       params: {
-        uri: "https://github.com/drago87/EmberForgeMindAdventures.git",
-        path: "emberforge"
+        message: "git clone https://github.com/drago87/EmberForgeMindAdventures.git app"
       }
     },
     {
       method: "shell.run",
       params: {
-        venv: "venv",
-        path: "emberforge",
+        path: "app",
+        message: "uv venv --python 3.12 env"
+      }
+    },
+    {
+      method: "shell.run",
+      params: {
+        venv: "env",
+        path: "app",
         message: [
-          "uv pip install --upgrade pip",
           "uv pip install -r requirements.txt"
         ]
       }
@@ -22,8 +27,17 @@ module.exports = {
       method: "script.start",
       params: {
         uri: "torch.js",
-        params: { venv: "venv", path: "emberforge" }
+        params: {
+          venv: "env",
+          path: "app"
+        }
       }
     }
   ]
+  return {
+    run,
+    requires: {
+      bundle: "ai",
+    }
+  }
 };

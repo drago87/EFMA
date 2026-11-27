@@ -1,15 +1,19 @@
+
 module.exports = {
+  requires: {
+    bundle: "ai"
+  },
   daemon: true,
   run: [
     {
       method: "shell.run",
       params: {
-        venv: "venv",
-        path: "emberforge",
+        venv: "env",
+        path: "app",
         message: "uv run main.py --web",
         on: [
           {
-            event: "/(http:\/\/[0-9.:]+)/",
+            event: "/(http:\\/\\/[0-9.:]+)/",
             done: true
           }
         ]
@@ -19,6 +23,12 @@ module.exports = {
       method: "local.set",
       params: {
         url: "{{input.event[1]}}"
+      }
+    },
+    {
+      method: "web.open",
+      params: {
+        url: "{{local.url}}"
       }
     }
   ]

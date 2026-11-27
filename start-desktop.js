@@ -4,8 +4,8 @@ module.exports = {
     {
       method: "shell.run",
       params: {
-        venv: "venv",
-        path: "emberforge",
+        venv: "env",
+        path: "app",
         message: "uv run main.py --desktop",
         on: [
           {
