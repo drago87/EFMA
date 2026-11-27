@@ -1,0 +1,6 @@
+{
+  "title": "EmberForgeMindAdventures",
+  "description": "Launch and run the Ember ForgeMind Adventures application with optional desktop integration.",
+  "icon": "icon.png",
+  "version": "1.0.0"
+}
