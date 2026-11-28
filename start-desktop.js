@@ -1,4 +1,7 @@
 module.exports = {
+  requires: {
+    bundle: "ai"
+  },
   daemon: true,
   run: [
     {
@@ -6,19 +9,7 @@ module.exports = {
       params: {
         venv: "env",
         path: "app",
-        message: "uv run main.py --desktop",
-        on: [
-          {
-            event: "/(http:\/\/[0-9.:]+)/",
-            done: true
-          }
-        ]
-      }
-    },
-    {
-      method: "local.set",
-      params: {
-        url: "{{input.event[1]}}"
+        message: "uv run main.py --desktop"
       }
     }
   ]

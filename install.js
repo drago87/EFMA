@@ -32,7 +32,15 @@ module.exports = async (kernel, info) => {
           path: "app"
         }
       }
-    }
+    },
+    {
+	  method: "shell.run",
+	  params: {
+		venv: "env",
+		path: "app",
+		message: "uv pip install PySide6 PySide6-WebEngine"
+	  }
+	}
   ]
   return {
     run,

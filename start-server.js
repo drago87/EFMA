@@ -28,7 +28,7 @@ module.exports = {
     {
       method: "web.open",
       params: {
-        url: "{{local.url}}"
+        uri: "{{local.url}}"
       }
     }
   ]
