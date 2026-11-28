@@ -24,12 +24,6 @@ module.exports = {
       params: {
         url: "{{input.event[1]}}"
       }
-    },
-    {
-      method: "web.open",
-      params: {
-        uri: "{{local.url}}"
-      }
     }
   ]
 };

@@ -31,20 +31,42 @@ module.exports = {
         text: "Install",
         href: "install.js"
       }]
-    }
+    } 
 
-    if (running.startServer || running.startDesktop) {
-      return [{
-        default: true,
-        icon: "fa-solid fa-terminal",
-        text: running.startDesktop
-          ? "Desktop + Server"
-          : "Server",
-        href: running.startDesktop
-          ? "start-desktop.js"
-          : "start-server.js"
-      }]
-    }
+	if (running.startServer) {
+	  let local = info.local("start-server.js")
+
+		if (local && local.url) {
+		  return [{
+			default: true,
+			icon: "fa-solid fa-globe",
+			text: "Web UI",
+			href: local.url
+		  }, {
+			icon: "fa-solid fa-terminal",
+			text: "Terminal",
+			href: "start-server.js"
+		  }]
+		} else {
+		  return [{
+			default: true,
+			icon: "fa-solid fa-terminal",
+			text: "Terminal",
+			href: "start-server.js"
+		  }]
+		}
+	}
+
+	if (running.startDesktop) {
+	  return [{
+		default: true,
+		icon: "fa-solid fa-terminal",
+		text: "Terminal",
+		href: "start-desktop.js"
+	  }]
+	}
+
+
 
     if (running.update) {
       return [{
@@ -67,11 +89,11 @@ module.exports = {
     return [{
       default: true,
       icon: "fa-solid fa-power-off",
-      text: "Start Server",
+      text: "Start Web",
       href: "start-server.js"
     }, {
       icon: "fa-solid fa-power-off",
-      text: "Start Desktop + Server",
+      text: "Start Desktop",
       href: "start-desktop.js"
     }, {
       icon: "fa-solid fa-plug",
